@@ -29,3 +29,10 @@ Formato: fecha · bloque · qué · verificación.
 - `scripts/generate-merchant-feed.mjs` + `docs/merchant/{README.md,feed.tsv}`: feed de 4 productos desde Sanity, **sin publicar**. Bloqueo: los precios son «desde»; Merchant exige precio exacto.
 - GSC: cuota de indexación agotada; cola priorizada en `docs/seo/indexacion-pendiente.md`.
 - GBP: sin cambios; la sesión de Brave no tiene acceso al perfil de Manoli (ver `docs/local/revision-perfil-google.md`).
+
+## 2026-12-03 (Bloque 1: protección y velocidad)
+- Pipeline `npm run validate` (ver `docs/validacion.md`): 19 tests negativos, validación Zod del contenido, grafo de enlaces, canonical, sitemap, robots, JSON-LD con propiedades obligatorias. Puerta en Vercel (`buildCommand` + `ignoreCommand`) y workflow `validate.yml` con `paths-ignore`.
+- Hallazgo real corregido: enlace roto `/productos/null/` (producto de Sanity sin slug) → consulta filtra `defined(slug.current)`.
+- Auditoría de etiquetas (35 URL): 0 errores; títulos largos recortados desde componentes; width/height en todas las imágenes de Sanity; primeras 2 imágenes del catálogo y la home con carga prioritaria; preconnect a cdn.sanity.io.
+- CWV (móvil): PageSpeed API sin cuota; medición en navegador: `/productos/` LCP 4,8 s antes (imagen perezosa como LCP). Después: pendiente tras desplegar.
+- Plan ampliado (14 acciones) en `plan-de-mejora-2026-12-03.md` §8.

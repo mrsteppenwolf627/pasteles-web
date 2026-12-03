@@ -1,0 +1,20 @@
+name: validate
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**/*.md', 'public/llms.txt']
+  pull_request:
+    paths-ignore: ['docs/**', '**/*.md', 'public/llms.txt']
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm run validate

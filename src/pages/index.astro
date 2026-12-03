@@ -132,7 +132,7 @@ const schema = {
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {products.map((product: any) => (
+          {products.map((product: any, i: number) => (
             <a href={`/productos/${product.slug}/`} class="group">
               <article class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden border border-gray-100 h-full flex flex-col">
                 <div class="aspect-square overflow-hidden bg-gray-100 relative">
@@ -140,8 +140,10 @@ const schema = {
                     <img 
                       src={urlFor(product.mainImage).width(500).format('webp').url()} 
                       alt={product.title + " - Regalo Bebé Badalona"} 
+                      width="500" height="500"
                       class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
+                      loading={i < 2 ? "eager" : "lazy"}
+                      fetchpriority={i < 2 ? "high" : "auto"}
                       decoding="async"
                     />
                   ) : (

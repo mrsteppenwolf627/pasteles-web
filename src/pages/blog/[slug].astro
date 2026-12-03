@@ -167,7 +167,7 @@ const seguirLeyendo = infoCluster ? [
 ] : [];
 ---
 
-<Layout title={`${seo.title} | Manoli Pasteles`} description={seo.description} image={imagenUrl}>
+<Layout title={(`${seo.title} | Manoli Pasteles`).length <= 70 ? `${seo.title} | Manoli Pasteles` : seo.title} description={seo.description} image={imagenUrl}>
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 

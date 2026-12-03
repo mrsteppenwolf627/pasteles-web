@@ -1,4 +1,5 @@
 ---
+import { sanityDims } from '../../utils/img';
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { sanityClient } from 'sanity:client';
@@ -33,7 +34,7 @@ const numericPrice = parsePrice(product.precio || product.price); // null si San
 const fullDescription = product.textoDescripcion || product.textoDescripcionES || `Pastel de pañales ${nombre} hecho a mano.`;
 // Título corto (los nombres de Sanity incluyen un subtítulo tras "|") y meta descriptiva con recogida en Badalona.
 const nombreCorto = String(nombre).split('|')[0].trim();
-const seoTitle = `${nombreCorto} | Manoli Pasteles Badalona`;
+const seoTitle = (`${nombreCorto} | Manoli Pasteles Badalona`).length <= 70 ? `${nombreCorto} | Manoli Pasteles Badalona` : (`${nombreCorto} | Manoli Pasteles`).length <= 70 ? `${nombreCorto} | Manoli Pasteles` : nombreCorto;
 const cierre = ' Pídelo por WhatsApp y recógelo en Badalona.';
 const primeraFrase = fullDescription.replace(/\s+/g, ' ').trim();
 const maxBase = 158 - cierre.length - nombreCorto.length - 3;
@@ -123,6 +124,7 @@ const productSchema = JSON.stringify({
             <img 
               src={urlFor(imagenData).width(800).format('webp').url()} 
               alt={altText} 
+              {...sanityDims(imagenData, 800)}
               class="w-full h-auto object-contain hover:scale-105 transition duration-500" 
               loading="eager"
               fetchpriority="high"
@@ -166,7 +168,7 @@ const productSchema = JSON.stringify({
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {otrosModelos.map((m: any) => (
               <a href={`/productos/${m.slug}/`} class="bg-white rounded-xl shadow-sm hover:shadow-md transition overflow-hidden">
-                {m.img && <img src={urlFor(m.img).width(400).format('webp').url()} alt={String(m.nombre || m.title).split('|')[0].trim()} class="w-full aspect-square object-cover" loading="lazy" />}
+                {m.img && <img src={urlFor(m.img).width(400).format('webp').url()} alt={String(m.nombre || m.title).split('|')[0].trim()} width="400" height="400" class="w-full aspect-square object-cover" loading="lazy" />}
                 <p class="p-4 font-semibold text-gray-800">{String(m.nombre || m.title).split('|')[0].trim()}</p>
               </a>
             ))}

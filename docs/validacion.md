@@ -1,0 +1,7 @@
+# Pipeline de validación (`npm run validate`)
+Qué hace: tests negativos del validador (`scripts/validate/site.test.mjs`, 19 casos que deben fallar) → build → validación de `dist/` (`scripts/validate/site.mjs`) y del contenido del repo con Zod (`scripts/validate/data.mjs`).
+Comprueba: title/description/canonical/h1/lang/viewport/og, JSON-LD parseable y con propiedades obligatorias de Google (LocalBusiness, Product+Offer, FAQPage, BreadcrumbList, Article, HowTo; sin aggregateRating autoservido), enlaces internos rotos y sin barra final, páginas huérfanas (allowlist en `site.mjs`), sitemap = indexables (sin noindex, sin 404), robots.txt (no bloquea, con Sitemap), img sin alt (error) y sin width/height (aviso). No hay hreflang todavía (se añade con el bloque de catalán). `noindex` por cabecera HTTP: no hay cabeceras X-Robots-Tag en `vercel.json`; si se añaden, ampliar el validador.
+Puertas:
+- **Vercel**: `buildCommand` ejecuta `validate:dist`; si falla, el despliegue no se promueve y producción sigue con la versión anterior. `ignoreCommand` evita build en cambios solo de docs.
+- **GitHub Actions** (`validate.yml`): `paths-ignore` docs/md/llms.txt, concurrencia con cancelación, `timeout-minutes: 8`, caché npm. Gasto estimado ≈ 1–2 min por push de código (repos públicos: gratis; privados: 2.000 min/mes del plan Free).
+Datos de Sanity: se validan indirectamente en `dist/` (enlaces, JSON-LD, precios) porque el build los consume.

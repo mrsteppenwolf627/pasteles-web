@@ -202,7 +202,7 @@ export const ARTICULOS: Record<string, Entrada> = {
   'que-regalar-a-un-bebe-que-lo-tiene-todo': {
     slug: 'blog/que-regalar-a-un-bebe-que-lo-tiene-todo',
     kind: 'articulo', cluster: 'regalos',
-    title: 'Qué regalar a un bebé que lo tiene todo: ideas que siempre se aprovechan',
+    title: 'Qué regalar a un bebé que lo tiene todo: ideas útiles',
     h1: 'Qué regalar a un bebé que lo tiene todo',
     description: 'Ideas para regalar a un bebé que ya lo tiene todo: consumibles útiles, regalos personalizados y detalles que los papás agradecen de verdad.',
     kicker: 'Ideas de regalo',
