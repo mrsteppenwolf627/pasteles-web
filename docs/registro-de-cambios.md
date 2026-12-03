@@ -15,3 +15,6 @@ Formato: fecha · bloque · qué · verificación.
 - **Bloque 3b — Calidad de fichas** (`dd19f3e`): sección «Cómo pedir» (plazos, recogida) y «Otros modelos» en cada ficha. Motivo: la ficha del carrito está «Rastreada, actualmente sin indexar» (contenido escaso). Verificado en producción.
 - **Vercel** · Dominio sin www: redirección cambiada de 307 a **308 Permanente** (equivalente a 301). Verificado con curl.
 - **GSC**: la solicitud de indexación falló por «Cuota excedida». Pendiente repetir mañana.
+
+## 2026-12-03 (investigación, sin cambios en producción)
+- Investigación de keywords, SERP, competencia, GBP, técnica y GEO; plan de mejora a 90 días propuesto (`plan-de-mejora-2026-12-03.md`). Solo documentación.

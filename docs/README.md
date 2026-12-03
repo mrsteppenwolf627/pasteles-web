@@ -5,6 +5,8 @@ Repo: github.com/mrsteppenwolf627/pasteles-web · Rama `main` · Hosting Vercel 
 
 ## Índice
 - [estado-inicial-2026-12-03.md](estado-inicial-2026-12-03.md) — auditoría inicial.
+- [plan-de-mejora-2026-12-03.md](plan-de-mejora-2026-12-03.md) — **plan de mejora a 90 días (propuesto, pendiente de visto bueno)**
+- [seo/investigacion-keywords-2026-12-03.md](seo/investigacion-keywords-2026-12-03.md) · [seo/local-y-tecnico-2026-12-03.md](seo/local-y-tecnico-2026-12-03.md) · [seo/autocompletado-2026-12-03.md](seo/autocompletado-2026-12-03.md)
 - [plan.md](plan.md) · [backlog.md](backlog.md) · [registro-de-cambios.md](registro-de-cambios.md)
 - [seo/inventario-urls.md](seo/inventario-urls.md) · [seo/menciones-externas.md](seo/menciones-externas.md) (NAP oficial)
 - `analytics/` — notas de GA4 (por crear)
