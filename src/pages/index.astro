@@ -145,10 +145,10 @@ const schema = {
         </p>
 
         <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <a href="/productos" class="bg-pink-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-pink-700 transition-colors shadow-lg w-full sm:w-auto">
+          <a href="/productos/" class="bg-pink-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-pink-700 transition-colors shadow-lg w-full sm:w-auto">
             Ver Catálogo
           </a>
-          <a href="/contacto" class="bg-white text-pink-600 border-2 border-pink-100 px-8 py-3 rounded-full font-semibold hover:border-pink-300 transition-colors w-full sm:w-auto">
+          <a href="/contacto/" class="bg-white text-pink-600 border-2 border-pink-100 px-8 py-3 rounded-full font-semibold hover:border-pink-300 transition-colors w-full sm:w-auto">
             Pedir por WhatsApp
           </a>
         </div>
@@ -162,14 +162,14 @@ const schema = {
       <div class="max-w-6xl mx-auto">
         <div class="flex justify-between items-end mb-10">
           <h2 class="text-3xl font-bold text-gray-800">Catálogo de Tartas y Canastillas</h2>
-          <a href="/productos" class="text-pink-600 font-semibold hover:underline hidden md:block">
+          <a href="/productos/" class="text-pink-600 font-semibold hover:underline hidden md:block">
             Ver todo el catálogo →
           </a>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {products.map((product: any) => (
-            <a href={`/productos/${product.slug}`} class="group">
+            <a href={`/productos/${product.slug}/`} class="group">
               <article class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden border border-gray-100 h-full flex flex-col">
                 <div class="aspect-square overflow-hidden bg-gray-100 relative">
                   {product.mainImage ? (
@@ -200,10 +200,37 @@ const schema = {
         </div>
 
         <div class="mt-10 text-center md:hidden">
-          <a href="/productos" class="text-pink-600 font-semibold hover:underline">
+          <a href="/productos/" class="text-pink-600 font-semibold hover:underline">
             Ver todo el catálogo →
           </a>
         </div>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 bg-pink-50">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-3xl font-bold text-gray-800 mb-3 text-center">Cómo encargar tu pastel de pañales</h2>
+        <p class="text-gray-600 text-center max-w-2xl mx-auto mb-10">
+          Eliges el modelo, lo personalizamos contigo por WhatsApp y <strong>lo recoges en Badalona</strong> con cita previa.
+          La entrega a domicilio solo está disponible dentro de Badalona; si vienes de Barcelona, Sant Adrià o Santa Coloma, te lo dejamos listo para recoger en Badalona.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <a href="/pasteles-panales-badalona/" class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition">
+            <h3 class="font-semibold text-gray-800 mb-2">Pasteles de pañales en Badalona y Barcelona</h3>
+            <p class="text-sm text-gray-600">Cómo funciona el pedido, plazos y recogida.</p>
+          </a>
+          <a href="/blog/como-elegir-tarta-panales-badalona/" class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition">
+            <h3 class="font-semibold text-gray-800 mb-2">Cómo elegir una tarta de pañales</h3>
+            <p class="text-sm text-gray-600">Tamaño, contenido y personalización para acertar.</p>
+          </a>
+          <a href="/preguntas-frecuentes/" class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition">
+            <h3 class="font-semibold text-gray-800 mb-2">Preguntas frecuentes</h3>
+            <p class="text-sm text-gray-600">Precios, plazos, pañales incluidos y recogida.</p>
+          </a>
+        </div>
+        <p class="text-center mt-8">
+          <a href="/blog/" class="text-pink-600 font-semibold hover:underline">Ver todas las guías y consejos →</a>
+        </p>
       </div>
     </section>
 

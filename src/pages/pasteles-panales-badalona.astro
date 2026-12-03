@@ -90,7 +90,7 @@ const localSchema = {
         </p>
 
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/productos" class="bg-pink-600 text-white px-8 py-4 rounded-full font-bold hover:bg-pink-700 transition shadow-lg">
+          <a href="/productos/" class="bg-pink-600 text-white px-8 py-4 rounded-full font-bold hover:bg-pink-700 transition shadow-lg">
             Ver Catálogo
           </a>
           <a href="https://wa.me/34678846424?text=Hola%20Manoli%2C%20quiero%20encargar%20un%20pastel%20de%20pa%C3%B1ales%20en%20Badalona" target="_blank" rel="noopener noreferrer" class="bg-white text-pink-600 border-2 border-pink-200 px-8 py-4 rounded-full font-bold hover:border-pink-400 transition">
@@ -180,7 +180,7 @@ const localSchema = {
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {products.map((product: any) => (
-            <a href={`/productos/${product.slug}`} class="group">
+            <a href={`/productos/${product.slug}/`} class="group">
               <article class="bg-white rounded-xl shadow-sm hover:shadow-md transition border border-gray-100 overflow-hidden">
                 <div class="aspect-square overflow-hidden bg-gray-100">
                   {product.mainImage ? (
@@ -204,7 +204,7 @@ const localSchema = {
         </div>
 
         <div class="text-center mt-10">
-          <a href="/productos" class="inline-block bg-pink-600 text-white px-8 py-3 rounded-full font-bold hover:bg-pink-700 transition">
+          <a href="/productos/" class="inline-block bg-pink-600 text-white px-8 py-3 rounded-full font-bold hover:bg-pink-700 transition">
             Ver todo el catálogo
           </a>
         </div>

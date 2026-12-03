@@ -161,7 +161,7 @@ const breadcrumbSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
   <Breadcrumbs items={[
-    { name: "Blog", url: "/blog" },
+    { name: "Blog", url: "/blog/" },
     { name: articulo.title }
   ]} />
 
@@ -351,7 +351,7 @@ const breadcrumbSchema = {
       {articulo.productoRelacionado && (
         <div class="mt-12 bg-pink-50 rounded-2xl p-8">
           <h3 class="text-xl font-bold text-gray-800 mb-6">Producto relacionado</h3>
-          <a href={`/productos/${articulo.productoRelacionado.slug}`} class="flex flex-col sm:flex-row gap-6 group">
+          <a href={`/productos/${articulo.productoRelacionado.slug}/`} class="flex flex-col sm:flex-row gap-6 group">
             {articulo.productoRelacionado.mainImage && (
               <div class="w-full sm:w-48 aspect-square rounded-xl overflow-hidden bg-white shadow-sm">
                 <img
@@ -377,10 +377,10 @@ const breadcrumbSchema = {
         <h3 class="text-xl font-bold text-gray-800 mb-4">¿Te ha gustado este artículo?</h3>
         <p class="text-gray-600 mb-6">Explora nuestro catálogo de regalos artesanales para bebés.</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/productos" class="bg-pink-600 text-white px-6 py-3 rounded-full font-bold hover:bg-pink-700 transition">
+          <a href="/productos/" class="bg-pink-600 text-white px-6 py-3 rounded-full font-bold hover:bg-pink-700 transition">
             Ver Catálogo
           </a>
-          <a href="/contacto" class="bg-white text-pink-600 border-2 border-pink-200 px-6 py-3 rounded-full font-bold hover:border-pink-400 transition">
+          <a href="/contacto/" class="bg-white text-pink-600 border-2 border-pink-200 px-6 py-3 rounded-full font-bold hover:border-pink-400 transition">
             Contactar
           </a>
         </div>
@@ -391,7 +391,7 @@ const breadcrumbSchema = {
     <section class="bg-gray-50 py-16 px-4">
       <div class="max-w-4xl mx-auto text-center">
         <h2 class="text-2xl font-bold text-gray-800 mb-8">Sigue leyendo</h2>
-        <a href="/blog" class="text-pink-600 font-medium hover:underline">
+        <a href="/blog/" class="text-pink-600 font-medium hover:underline">
           ← Volver al blog
         </a>
       </div>

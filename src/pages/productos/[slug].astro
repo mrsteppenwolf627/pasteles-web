@@ -37,7 +37,14 @@ const numericPrice: number = (() => {
 })();
 
 const fullDescription = product.textoDescripcion || product.textoDescripcionES || `Pastel de pañales ${nombre} hecho a mano.`;
-const metaDescription = fullDescription.slice(0, 155) + "...";
+// Título corto (los nombres de Sanity incluyen un subtítulo tras "|") y meta descriptiva con recogida en Badalona.
+const nombreCorto = String(nombre).split('|')[0].trim();
+const seoTitle = `${nombreCorto} | Manoli Pasteles Badalona`;
+const cierre = ' Pídelo por WhatsApp y recógelo en Badalona.';
+const primeraFrase = fullDescription.replace(/\s+/g, ' ').trim();
+const maxBase = 158 - cierre.length - nombreCorto.length - 3;
+const baseDesc = primeraFrase.length > maxBase ? primeraFrase.slice(0, maxBase).replace(/\s+\S*$/, '') + '…' : primeraFrase;
+const metaDescription = `${nombreCorto}: ${baseDesc}${cierre}`.slice(0, 160);
 
 // Lógica de Imagen
 let imagenData = null;
@@ -105,11 +112,11 @@ const productSchema = JSON.stringify({
 });
 ---
 
-<Layout title={`${nombre} | Regalo para bebé en Badalona`} description={metaDescription} image={imagenUrl}>
+<Layout title={seoTitle} description={metaDescription} image={imagenUrl}>
   <script type="application/ld+json" set:html={productSchema} />
 
   <Breadcrumbs items={[
-    { name: "Catálogo", url: "/productos" },
+    { name: "Catálogo", url: "/productos/" },
     { name: nombre }
   ]} />
 
@@ -147,6 +154,13 @@ const productSchema = JSON.stringify({
           </div>
         </div>
       </div>
+
+      <nav aria-label="Más información" class="max-w-5xl mx-auto mt-8 flex flex-wrap gap-x-6 gap-y-2 justify-center text-sm text-pink-700">
+        <a href="/productos/" class="hover:underline">Ver todo el catálogo</a>
+        <a href="/pasteles-panales-badalona/" class="hover:underline">Pasteles de pañales en Badalona y Barcelona</a>
+        <a href="/preguntas-frecuentes/" class="hover:underline">Preguntas frecuentes</a>
+        <a href="/blog/como-elegir-tarta-panales-badalona/" class="hover:underline">Cómo elegir tu tarta de pañales</a>
+      </nav>
     </div>
   </div>
 </Layout>
