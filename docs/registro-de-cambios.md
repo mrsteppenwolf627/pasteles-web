@@ -39,3 +39,6 @@ Formato: fecha · bloque · qué · verificación.
 
 ## 2026-12-03 (Bloque 2: catalán)
 - Demanda validada con datos: sin demanda medible → no se traduce. Documentado en `docs/seo/catalan-demanda-2026-12-03.md` (revisión a 90 días).
+
+## 2026-12-03 (Bloque 3: CTR y schema)
+- `docs/seo/ctr-y-schema-2026-12-03.md`. Home: HowTo «Cómo encargar» con pasos visibles; `areaServed` ajustado a Badalona (política de entrega). Breadcrumb y FAQ ya existían en pilares/artículos.

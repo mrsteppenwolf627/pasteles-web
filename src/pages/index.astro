@@ -47,18 +47,7 @@ const schema = {
       "closes": "20:00"
     }
   ],
-  "areaServed": [
-    {
-      "@type": "City",
-      "name": "Badalona",
-      "@id": "https://www.wikidata.org/wiki/Q45424"
-    },
-    {
-      "@type": "City",
-      "name": "Barcelona",
-      "@id": "https://www.wikidata.org/wiki/Q1492"
-    }
-  ],
+  "areaServed": { "@type": "City", "name": "Badalona", "@id": "https://www.wikidata.org/wiki/Q45424" },
   "sameAs": [
     "https://www.instagram.com/grageramanoli",
     "https://maps.google.com/?cid=12093892561487524308"
@@ -81,6 +70,7 @@ const schema = {
   "paymentAccepted": ["Efectivo", "Bizum", "Transferencia"],
   "currenciesAccepted": "EUR"
 };
+const howTo = { "@context": "https://schema.org", "@type": "HowTo", "name": "Cómo encargar un pastel de pañales en Badalona", "step": [{ "@type": "HowToStep", "position": 1, "name": "Escríbenos por WhatsApp", "text": "Cuéntanos la fecha, el presupuesto, los colores y el nombre del bebé." },{ "@type": "HowToStep", "position": 2, "name": "Elige modelo y talla", "text": "Tarta, moto, castillo o carrito, con la talla de pañal Dodot que necesites." },{ "@type": "HowToStep", "position": 3, "name": "Confirmamos precio y plazo", "text": "El plazo habitual es de una semana; para 3–4 días, consulta disponibilidad." },{ "@type": "HowToStep", "position": 4, "name": "Recógelo en Badalona", "text": "Con cita previa. La entrega a domicilio solo se hace dentro de Badalona." }] };
 ---
 
 <Layout 
@@ -90,6 +80,7 @@ const schema = {
 
   <main>
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(howTo)} />
 
     <section class="relative bg-pink-50 py-20 px-4 text-center overflow-hidden">
       <div class="max-w-4xl mx-auto relative z-10">
@@ -180,6 +171,12 @@ const schema = {
           Eliges el modelo, lo personalizamos contigo por WhatsApp y <strong>lo recoges en Badalona</strong> con cita previa.
           La entrega a domicilio solo está disponible dentro de Badalona; si vienes de Barcelona, Sant Adrià o Santa Coloma, te lo dejamos listo para recoger en Badalona.
         </p>
+        <ol class="list-decimal max-w-2xl mx-auto mb-10 space-y-2 text-gray-700 pl-6">
+          <li><strong>Escríbenos por WhatsApp.</strong> Cuéntanos la fecha, el presupuesto, los colores y el nombre del bebé.</li>
+          <li><strong>Elige modelo y talla.</strong> Tarta, moto, castillo o carrito, con la talla de pañal Dodot que necesites.</li>
+          <li><strong>Confirmamos precio y plazo.</strong> El plazo habitual es de una semana; para 3–4 días, consulta disponibilidad.</li>
+          <li><strong>Recógelo en Badalona.</strong> Con cita previa. La entrega a domicilio solo se hace dentro de Badalona.</li>
+        </ol>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <a href="/pasteles-panales-badalona/" class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition">
             <h3 class="font-semibold text-gray-800 mb-2">Pasteles de pañales en Badalona y Barcelona</h3>
