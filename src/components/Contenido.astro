@@ -58,7 +58,7 @@ const wa = WA(ctaTexto ?? `Hola Manoli, he leído "${e.h1}" y quiero informació
     <article class="max-w-5xl mx-auto px-4 pb-20">
       <header class="grid gap-10 lg:grid-cols-[1fr_0.9fr] items-center py-10 md:py-16">
         <div>
-          <p class="text-sm font-bold uppercase tracking-wide text-pink-600 mb-4">{e.kicker} · Badalona</p>
+          <p class="text-sm font-bold uppercase tracking-wide text-pink-700 mb-4">{e.kicker} · Badalona</p>
           <h1 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 leading-tight mb-6">{e.h1}</h1>
           <p class="text-xl text-gray-600 leading-relaxed mb-6">{e.intro}</p>
           <p class="text-sm text-gray-500">Actualizado el {new Date(e.published).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })} · Lectura: {e.minutes} min</p>
@@ -107,7 +107,7 @@ const wa = WA(ctaTexto ?? `Hola Manoli, he leído "${e.h1}" y quiero informació
         </div>
 
         <aside class="lg:sticky lg:top-8 h-fit rounded-3xl bg-gray-50 p-6 border border-gray-100">
-          <p class="text-xs font-bold uppercase tracking-wide text-pink-600 mb-3">En esta página</p>
+          <p class="text-xs font-bold uppercase tracking-wide text-pink-700 mb-3">En esta página</p>
           <nav aria-label="Índice">
             <ol class="space-y-3 text-sm text-gray-700 list-decimal list-inside">
               {e.secciones.map((s, i) => <li><a href={`#${idx(i)}`} class="hover:underline">{s.h2}</a></li>)}

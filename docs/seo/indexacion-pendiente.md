@@ -16,3 +16,6 @@
 12. Resto de artículos nuevos del blog (8)
 
 Sitemap: ya enviado (`/sitemap-index.xml`, estado Correcto); Google lo relee solo. El reenvío manual no dejó confirmar el botón «Enviar» (deshabilitado al existir ya).
+
+## Actualización (2026-12-03, tarde)
+«Quota Exceeded» de nuevo. Añadir a la cola, tras el punto 12: los 4 artículos por ocasión (`/blog/tarta-de-panales-bautizo/`, `-revelacion-de-sexo/`, `-regalo-companeros-de-trabajo/`, `/blog/regalo-navidad-para-un-bebe-recien-nacido/`). Prioridad máxima mañana: puntos 1–3 y la pieza de Navidad (estacional). IndexNow (Bing y otros) ya enviado.

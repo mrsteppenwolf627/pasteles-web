@@ -14,8 +14,8 @@ const corto = (t: string) => String(t || '').split('|')[0].trim();
       <a href={`/productos/${p.slug}/`} class="group rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition overflow-hidden bg-white">
         {p.img && <img src={urlFor(p.img).width(600).format('webp').url()} alt={p.alt || corto(p.title)} width="600" height="600" loading="lazy" decoding="async" class="w-full aspect-square object-cover" />}
         <div class="p-4">
-          <h3 class="font-semibold text-gray-900 group-hover:text-pink-600">{corto(p.title)}</h3>
-          {formatPrice(p.price) && <p class="text-pink-600 font-bold mt-1">{formatPrice(p.price)}</p>}
+          <h3 class="font-semibold text-gray-900 group-hover:text-pink-700">{corto(p.title)}</h3>
+          {formatPrice(p.price) && <p class="text-pink-700 font-bold mt-1">{formatPrice(p.price)}</p>}
         </div>
       </a>
     ))}

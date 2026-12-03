@@ -10,3 +10,8 @@ Lecturas:
 2. Perplexity muestra la calle (viene de Maps/Google, es pública); decisión del usuario sobre ocultarla pertenece al perfil de empresa, no a la web.
 3. Para «cerca de Barcelona» falta autoridad: ya existe `/tarta-de-panales-barcelona/` (recién publicada, sin indexar aún). Prioridad en la cola de indexación y reseñas en GBP.
 4. Competidor a vigilar: Bebeyou. Reevaluar este mismo test en 4 semanas.
+
+## Seguimiento (misma fecha, tarde)
+- ChatGPT: la pestaña de Chrome tiene la sesión del usuario (espacio «Work»); no se envió ninguna consulta para no usar su cuenta ni sesgar resultados. Gemini: igual (sesión del usuario). **Requiere que el usuario haga 3 consultas desde un móvil o ventana privada** (lista abajo) y pegue las respuestas.
+- Mejora aplicada para «cerca de Barcelona»: bloque «En resumen» citable al principio de `/tarta-de-panales-barcelona/` y respuesta corta en `llms.txt` (modelos, precios, WhatsApp, recogida en Badalona, sin envío).
+- Consultas a probar: «mejor tarta de pañales en Badalona», «dónde comprar una tarta de pañales cerca de Barcelona», «qué regalar a un recién nacido que lo tiene todo».

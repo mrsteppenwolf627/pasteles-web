@@ -35,6 +35,13 @@ const fullDescription = product.textoDescripcion || product.textoDescripcionES |
 // Título corto (los nombres de Sanity incluyen un subtítulo tras "|") y meta descriptiva con recogida en Badalona.
 const nombreCorto = String(nombre).split('|')[0].trim();
 const seoTitle = (`${nombreCorto} | Manoli Pasteles Badalona`).length <= 70 ? `${nombreCorto} | Manoli Pasteles Badalona` : (`${nombreCorto} | Manoli Pasteles`).length <= 70 ? `${nombreCorto} | Manoli Pasteles` : nombreCorto;
+const faqFicha = [
+  { q: `¿Se puede personalizar el ${nombreCorto.toLowerCase()}?`, a: 'Sí: colores, talla de pañal, peluche y nombre del bebé en letras decorativas. Se acuerda por WhatsApp al hacer el pedido.' },
+  { q: '¿Con cuánta antelación hay que pedirlo?', a: 'Habitualmente con una semana. Para 3–4 días, consulta disponibilidad por WhatsApp.' },
+  { q: '¿Dónde se recoge y se entrega?', a: 'Se recoge en Badalona con cita previa. La entrega a domicilio solo se hace dentro de Badalona; no hay envío por mensajería.' },
+  { q: '¿Qué pañales lleva?', a: 'Pañales Dodot, en la talla que elijas al hacer el pedido.' },
+];
+const faqSchema = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqFicha.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) });
 const cierre = ' Pídelo por WhatsApp y recógelo en Badalona.';
 const primeraFrase = fullDescription.replace(/\s+/g, ' ').trim();
 const maxBase = 158 - cierre.length - nombreCorto.length - 3;
@@ -109,6 +116,7 @@ const productSchema = JSON.stringify({
 
 <Layout title={seoTitle} description={metaDescription} image={imagenUrl}>
   <script type="application/ld+json" set:html={productSchema} />
+  <script type="application/ld+json" set:html={faqSchema} />
 
   <Breadcrumbs items={[
     { name: "Catálogo", url: "/productos/" },
@@ -135,9 +143,9 @@ const productSchema = JSON.stringify({
         </div>
 
         <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
-          <span class="text-pink-500 font-bold text-xs uppercase mb-2 bg-pink-100 w-fit px-2 py-1 rounded">Badalona</span>
+          <span class="text-pink-600 font-bold text-xs uppercase mb-2 bg-pink-100 w-fit px-2 py-1 rounded">Badalona</span>
           <h1 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4">{nombre}</h1>
-          {numericPrice !== null && <div class="text-3xl font-bold text-pink-600 mb-2">{formatPrice(numericPrice)}</div>}
+          {numericPrice !== null && <div class="text-3xl font-bold text-pink-700 mb-2">{formatPrice(numericPrice)}</div>}
           <p class="text-sm text-gray-500 mb-6">Preparación habitual: 1 semana. Si lo necesitas antes, consulta disponibilidad por WhatsApp.</p>
           <p class="text-gray-600 mb-8 whitespace-pre-line">{fullDescription}</p>
           
@@ -159,7 +167,14 @@ const productSchema = JSON.stringify({
           <li><strong>Plazo:</strong> lo habitual es una semana de antelación; si lo necesitas en 3–4 días, consúltanos disponibilidad.</li>
           <li><strong>Recogida en Badalona:</strong> quedamos contigo en una cita previa. La entrega a domicilio solo se hace dentro de Badalona. Si vives en Barcelona, Sant Adrià o Santa Coloma, te lo dejamos listo para recoger.</li>
         </ul>
-        <p class="mt-4 text-sm text-gray-500">¿Dudas? Mira las <a href="/preguntas-frecuentes/" class="text-pink-600 hover:underline">preguntas frecuentes</a> o escríbenos por WhatsApp.</p>
+        <p class="mt-4 text-sm text-gray-500">¿Dudas? Mira las <a href="/preguntas-frecuentes/" class="text-pink-700 hover:underline">preguntas frecuentes</a> o escríbenos por WhatsApp.</p>
+      </section>
+
+      <section class="max-w-5xl mx-auto mt-10 bg-white rounded-3xl shadow p-8 md:p-10">
+        <h2 class="text-2xl font-serif font-bold text-gray-900 mb-4">Preguntas frecuentes</h2>
+        <dl class="space-y-4 text-gray-700">
+          {faqFicha.map((f) => (<div><dt class="font-semibold text-gray-900">{f.q}</dt><dd>{f.a}</dd></div>))}
+        </dl>
       </section>
 
       {otrosModelos && otrosModelos.length > 0 && (

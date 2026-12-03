@@ -64,6 +64,7 @@ export const PILARES: Record<string, Entrada> = {
     image: '/blog-recogida-tarta-panales-badalona.webp', imageAlt: 'Recogida de una tarta de pañales artesanal en Badalona',
     published: '2026-12-03', minutes: 3,
     secciones: [
+      { h2: 'En resumen', p: ['Manoli (Badalona) hace tartas, motos, castillos y carritos de pañales personalizados para familias de Barcelona, Sant Adrià y Santa Coloma. Se encarga por WhatsApp o teléfono (678 84 64 24), se prepara a mano en una semana y se recoge en Badalona con cita previa. Precios desde 30 € (tarta clásica), 40 € (moto), 50 € (castillo) y 65 € (carrito). No hay envío por mensajería.'] },
       { h2: 'Cómo funciona si vives en Barcelona', p: ['No hacemos envíos por mensajería ni entregas fuera de Badalona. La forma de trabajar es sencilla: nos escribes por WhatsApp, elegimos modelo, talla y personalización, y quedamos para que recojas el pedido en Badalona con cita previa.', 'Así el regalo llega protegido y listo para dar, sin depender de una empresa de transporte.'] },
       { h2: 'Cómo llegar a Badalona', p: ['Badalona es el municipio contiguo a Barcelona. Puedes llegar en coche, en autobús o en metro (líneas L2 y L10 llegan a Badalona). Te indicamos el punto exacto de recogida por WhatsApp al confirmar la cita.'] },
       { h2: 'Sant Adrià de Besòs y Santa Coloma de Gramenet', p: ['También atendemos a clientes de Sant Adrià y Santa Coloma que prefieren recoger en Badalona. La recogida se coordina el día y la hora que mejor te vengan.'] },
