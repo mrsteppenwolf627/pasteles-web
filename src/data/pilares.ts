@@ -26,7 +26,7 @@ export const PILARES: Record<string, Entrada> = {
       { q: '¿Hacéis envíos?', a: 'No hay envío por mensajería. La recogida es en Badalona con cita previa y la entrega a domicilio solo se hace dentro de Badalona.' },
       { q: '¿Se puede personalizar con el nombre del bebé?', a: 'Sí, con letras decorativas, y puedes elegir colores, temática y peluche.' },
     ],
-    lateral: ['cuanto-cuesta-una-tarta-de-panales', 'cuantos-panales-lleva-una-tarta-de-panales', 'tarta-moto-castillo-carrito-de-panales', 'tarta-de-panales-nino-o-nina', 'tarta-de-panales-gemelos-mellizos', 'tarta-de-panales-baby-shower', 'como-usar-y-desmontar-una-tarta-de-panales', 'como-elegir-tarta-panales-badalona', 'que-incluye-una-tarta-de-panales-artesanal-guia-2026', 'como-elegir-tarta-de-panales', 'panales-dodot-recien-nacidos-tarta', 'que-es-un-pastel-de-panales-y-por-que-es-el-regalo-perfecto', 'tarta-de-panales-a-domicilio-badalona'],
+    lateral: ['cuanto-cuesta-una-tarta-de-panales', 'cuantos-panales-lleva-una-tarta-de-panales', 'tarta-moto-castillo-carrito-de-panales', 'tarta-de-panales-nino-o-nina', 'tarta-de-panales-gemelos-mellizos', 'tarta-de-panales-baby-shower', 'tarta-de-panales-revelacion-de-sexo', 'tarta-de-panales-bautizo', 'tarta-de-panales-regalo-companeros-de-trabajo', 'como-usar-y-desmontar-una-tarta-de-panales', 'como-elegir-tarta-panales-badalona', 'que-incluye-una-tarta-de-panales-artesanal-guia-2026', 'como-elegir-tarta-de-panales', 'panales-dodot-recien-nacidos-tarta', 'que-es-un-pastel-de-panales-y-por-que-es-el-regalo-perfecto', 'tarta-de-panales-a-domicilio-badalona'],
   },
 
   'regalos-nacimiento': {
@@ -51,7 +51,7 @@ export const PILARES: Record<string, Entrada> = {
       { q: '¿Cuánto cuesta un regalo personalizado?', a: 'Nuestros regalos de pañales parten desde 30 €; el precio final depende del modelo, la talla y la personalización.' },
       { q: '¿Hacéis envío o entrega en el hospital?', a: 'No. El pedido se recoge en Badalona con cita previa y la entrega a domicilio solo se hace dentro de Badalona.' },
     ],
-    lateral: ['regalo-para-visitar-a-un-bebe-en-el-hospital', 'que-regalar-a-un-bebe-que-lo-tiene-todo', 'regalos-originales-recien-nacidos', 'cestas-canastillas-bebes-diferencias'],
+    lateral: ['regalo-navidad-para-un-bebe-recien-nacido', 'regalo-para-visitar-a-un-bebe-en-el-hospital', 'que-regalar-a-un-bebe-que-lo-tiene-todo', 'regalos-originales-recien-nacidos', 'cestas-canastillas-bebes-diferencias'],
   },
 
   'tarta-de-panales-barcelona': {

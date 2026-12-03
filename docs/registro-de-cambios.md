@@ -42,3 +42,6 @@ Formato: fecha · bloque · qué · verificación.
 
 ## 2026-12-03 (Bloque 3: CTR y schema)
 - `docs/seo/ctr-y-schema-2026-12-03.md`. Home: HowTo «Cómo encargar» con pasos visibles; `areaServed` ajustado a Badalona (política de entrega). Breadcrumb y FAQ ya existían en pilares/artículos.
+
+## 2026-12-03 (Bloque 4: ocasiones y calendario)
+- 4 artículos nuevos (revelación de sexo, bautizo, compañeros de trabajo, Navidad); baby shower y gemelos ya existían (no se duplican). Calendario en `docs/seo/calendario-contenido-estacional.md`; inventario actualizado.

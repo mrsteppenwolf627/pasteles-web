@@ -29,3 +29,11 @@ Generado el 2026-12-03 desde el build (`dist/`). Sitemap: `/sitemap-index.xml` (
 
 Origen del contenido: páginas `.astro` fijas en `src/pages/`; fichas `/productos/<slug>/` y artículos `/blog/<slug>/` (excepto `como-elegir-tarta-panales-badalona`) vienen de Sanity (sin editar desde hace un año).
 Datos de tráfico por URL: ver `estado-inicial-2026-12-03.md`.
+
+## Añadidas en el Bloque 4 (2026-12-03) — cluster tartas/regalos, sin solape con las existentes
+| URL | Intención única | Pilar |
+|---|---|---|
+| /blog/tarta-de-panales-revelacion-de-sexo/ | fiesta de revelación | /tartas-de-panales/ |
+| /blog/tarta-de-panales-bautizo/ | regalo de bautizo | /tartas-de-panales/ |
+| /blog/tarta-de-panales-regalo-companeros-de-trabajo/ | regalo colectivo oficina | /tartas-de-panales/ |
+| /blog/regalo-navidad-para-un-bebe-recien-nacido/ | Navidad | /regalos-nacimiento/ |
