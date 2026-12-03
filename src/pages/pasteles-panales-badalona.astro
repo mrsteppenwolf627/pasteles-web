@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { formatPrice } from '../utils/price';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { sanityClient } from 'sanity:client';
 import { urlFor } from '../lib/urlFor';
@@ -20,51 +21,18 @@ const description = "Pasteles de pañales personalizados para Badalona y Barcelo
 
 const siteUrl = "https://www.xn--manolipastelesdepaales-1ec.com";
 
-// Schema LocalBusiness específico para Badalona
+// La entidad LocalBusiness es única (definida en la home con @id #business); aquí solo se describe la página.
 const localSchema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": `${siteUrl}/pasteles-panales-badalona#local`,
-  "name": "Manoli Pasteles de Pañales - Badalona",
-  "description": "Taller artesanal de pasteles de pañales y regalos para bebé en Badalona. Pedidos por WhatsApp y recogida concertada en casa.",
-  "image": `${siteUrl}/imagen-thumbnail2.png`,
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Badalona",
-    "addressLocality": "Badalona",
-    "addressRegion": "Barcelona",
-    "postalCode": "08911",
-    "addressCountry": "ES"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 41.4469,
-    "longitude": 2.2450
-  },
-  "url": `${siteUrl}/pasteles-panales-badalona`,
-  "telephone": "+34678846424",
-  "priceRange": "€€",
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": "10:00",
-      "closes": "20:00"
-    }
-  ],
-  "areaServed": [
-    { "@type": "City", "name": "Badalona" },
-    { "@type": "Place", "name": "Centre Badalona" },
-    { "@type": "Place", "name": "Gorg" },
-    { "@type": "Place", "name": "Llefià" },
-    { "@type": "Place", "name": "Sant Roc" },
-    { "@type": "Place", "name": "La Salut" },
-    { "@type": "Place", "name": "Artigues" },
-    { "@type": "Place", "name": "Montigalà" }
-  ],
-  "sameAs": ["https://www.instagram.com/grageramanoli"]
-};
----
+  "@type": "WebPage",
+  "@id": `${siteUrl}/pasteles-panales-badalona/#webpage`,
+  "url": `${siteUrl}/pasteles-panales-badalona/`,
+  "name": title,
+  "description": description,
+  "inLanguage": "es-ES",
+  "about": { "@id": `${siteUrl}/#business` },
+  "primaryImageOfPage": { "@type": "ImageObject", "url": `${siteUrl}/imagen-thumbnail2.webp` }
+};---
 
 <Layout title={title} description={description}>
   <script type="application/ld+json" set:html={JSON.stringify(localSchema)} />
@@ -196,7 +164,7 @@ const localSchema = {
                 </div>
                 <div class="p-4">
                   <h3 class="font-bold text-gray-800 group-hover:text-pink-600 transition">{product.title}</h3>
-                  <p class="text-pink-600 font-bold mt-1">{product.price} €</p>
+                  <p class="text-pink-600 font-bold mt-1">{formatPrice(product.price)}</p>
                 </div>
               </article>
             </a>

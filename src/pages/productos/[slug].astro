@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { sanityClient } from 'sanity:client';
 import { urlFor } from '../../lib/urlFor';
+import { parsePrice, formatPrice } from '../../utils/price';
 
 export async function getStaticPaths() {
   const products = await sanityClient.fetch(`*[_type in ["producto", "product"] && defined(slug.current)] { slug }`);
@@ -27,18 +28,7 @@ const otrosModelos = await sanityClient.fetch(`*[_type in ["producto", "product"
 }`, { slug });
 
 const nombre = product.nombre || product.title;
-let rawPrice = product.precio || product.price || "Consultar";
-if (typeof rawPrice === 'string') rawPrice = rawPrice.replace('€', '').replace('EUR', '').trim();
-
-const numericPrice: number = (() => {
-  const raw = product.precio || product.price;
-  if (typeof raw === 'number' && !isNaN(raw)) return raw;
-  if (typeof raw === 'string') {
-    const parsed = parseFloat(raw.replace(/[^0-9.]/g, ''));
-    if (!isNaN(parsed) && parsed > 0) return parsed;
-  }
-  return 30;
-})();
+const numericPrice = parsePrice(product.precio || product.price); // null si Sanity no tiene precio: no se emite Offer
 
 const fullDescription = product.textoDescripcion || product.textoDescripcionES || `Pastel de pañales ${nombre} hecho a mano.`;
 // Título corto (los nombres de Sanity incluyen un subtítulo tras "|") y meta descriptiva con recogida en Badalona.
@@ -92,9 +82,9 @@ const productSchema = JSON.stringify({
     "suggestedGender": "unisex",
     "suggestedMinAge": "0 months"
   },
-  "offers": {
+  ...(numericPrice !== null ? { "offers": {
     "@type": "Offer",
-    "url": `${siteUrl}/productos/${slug}`,
+    "url": `${siteUrl}/productos/${slug}/`,
     "priceCurrency": "EUR",
     "price": String(numericPrice),
     "priceSpecification": {
@@ -112,7 +102,7 @@ const productSchema = JSON.stringify({
       "@id": `${siteUrl}/#business`
     },
     "areaServed": { "@type": "City", "name": "Badalona" }
-  }
+  } } : {})
 });
 ---
 
@@ -145,7 +135,7 @@ const productSchema = JSON.stringify({
         <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
           <span class="text-pink-500 font-bold text-xs uppercase mb-2 bg-pink-100 w-fit px-2 py-1 rounded">Badalona</span>
           <h1 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4">{nombre}</h1>
-          <div class="text-3xl font-bold text-pink-600 mb-2">Desde {rawPrice}€</div>
+          {numericPrice !== null && <div class="text-3xl font-bold text-pink-600 mb-2">{formatPrice(numericPrice)}</div>}
           <p class="text-sm text-gray-500 mb-6">Preparación habitual: 1 semana. Si lo necesitas antes, consulta disponibilidad por WhatsApp.</p>
           <p class="text-gray-600 mb-8 whitespace-pre-line">{fullDescription}</p>
           

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { formatPrice } from '../utils/price';
 import Testimonios from '../components/Testimonios.astro';
 import { sanityClient } from 'sanity:client';
 import { urlFor } from '../lib/urlFor';
@@ -21,19 +22,19 @@ const schema = {
   "@id": "https://www.xn--manolipastelesdepaales-1ec.com/#business",
   "name": "Manoli Pasteles de Pañales",
   "alternateName": "Manoli Pasteles de Pañales Badalona",
-  "image": "https://www.xn--manolipastelesdepaales-1ec.com/imagen-thumbnail2.png",
+  "image": "https://www.xn--manolipastelesdepaales-1ec.com/imagen-thumbnail2.webp",
   "description": "Pasteles de pañales y regalos para bebés hechos a mano en Badalona. Encarga por WhatsApp y recoge tu pedido en casa con cita previa.",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Badalona",
     "addressRegion": "Barcelona",
-    "postalCode": "08911",
+    "postalCode": "08917",
     "addressCountry": "ES"
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 41.4469,
-    "longitude": 2.2450
+    "latitude": 41.4553211,
+    "longitude": 2.22283
   },
   "url": "https://www.xn--manolipastelesdepaales-1ec.com",
   "telephone": "+34678846424",
@@ -59,8 +60,10 @@ const schema = {
     }
   ],
   "sameAs": [
-    "https://www.instagram.com/grageramanoli"
+    "https://www.instagram.com/grageramanoli",
+    "https://maps.google.com/?cid=12093892561487524308"
   ],
+  "hasMap": "https://maps.google.com/?cid=12093892561487524308",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Pasteles de Pañales y Canastillas",
@@ -76,46 +79,7 @@ const schema = {
     ]
   },
   "paymentAccepted": ["Efectivo", "Bizum", "Transferencia"],
-  "currenciesAccepted": "EUR",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "reviewCount": 15,
-    "bestRating": 5,
-    "worstRating": 1
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
-      "author": { "@type": "Person", "name": "Cristina B." },
-      "reviewBody": "Encargué 3 pasteles de pañales y la experiencia fue inmejorable! Una atención excelente y al detalle. El resultado de los pasteles fueron preciosos y sin duda lo recomendaría al 100%."
-    },
-    {
-      "@type": "Review",
-      "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
-      "author": { "@type": "Person", "name": "Lorena" },
-      "reviewBody": "Encargué este pastel para hacer un regalo a una amiga que acaba de ser mami, y quedó precioso! La preparación fue rapidísima, muy buena calidad y a mi amiga le encantó!"
-    },
-    {
-      "@type": "Review",
-      "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
-      "author": { "@type": "Person", "name": "Adri" },
-      "reviewBody": "Muy recomendado, es un servicio super personalizado y encantador. Utilizan productos de muy buena calidad y unos acabados increíbles."
-    },
-    {
-      "@type": "Review",
-      "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
-      "author": { "@type": "Person", "name": "Laura R." },
-      "reviewBody": "Muy profesional y los resultados son increíbles! Repetiré seguro."
-    },
-    {
-      "@type": "Review",
-      "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
-      "author": { "@type": "Person", "name": "Jesús A." },
-      "reviewBody": "Un detalle hecho al detalle, increíble presentación. Súper bonito para regalo a papás recientes."
-    }
-  ]
+  "currenciesAccepted": "EUR"
 };
 ---
 
@@ -191,7 +155,7 @@ const schema = {
                     {product.title}
                   </h3>
                   <p class="text-pink-600 font-bold mt-2">
-                    {product.price} €
+                    {formatPrice(product.price)}
                   </p>
                 </div>
               </article>

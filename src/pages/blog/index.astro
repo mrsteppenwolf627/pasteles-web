@@ -24,7 +24,7 @@ const articuloLocal = {
   metaDescription: 'Guía práctica para elegir una tarta de pañales en Badalona: tamaño, contenido, personalización, presupuesto, plazo y recogida por WhatsApp.',
   categoria: 'guias-consejos',
   fechaPublicacion: '2026-10-11',
-  localImage: '/tarta-panales-artesanal-badalona-guia.png',
+  localImage: '/tarta-panales-artesanal-badalona-guia.webp',
   localImageAlt: 'Tarta de pañales artesanal preparada para regalar en Badalona'
 };
 
@@ -34,13 +34,13 @@ const todosLosArticulos = [
 ];
 
 const fallbackImages: Record<string, { src: string; alt: string }> = {
-  'tarta-de-panales-a-domicilio-badalona': { src: '/blog-tarta-panales-pedido-badalona.png', alt: 'Tarta de pañales artesanal preparada para recoger en Badalona' },
-  'cestas-canastillas-bebes-diferencias': { src: '/blog-cestas-canastillas-bebe.png', alt: 'Canastilla de bebé con accesorios artesanales' },
-  'panales-dodot-recien-nacidos-tarta': { src: '/blog-panales-recien-nacido.png', alt: 'Pañales para recién nacido junto a una tarta artesanal' },
-  'regalos-originales-recien-nacidos': { src: '/blog-regalos-originales-bebe.png', alt: 'Ideas de regalos originales para un recién nacido' },
-  'como-elegir-tarta-de-panales': { src: '/blog-tamanos-tarta-panales.png', alt: 'Tres tamaños de tartas de pañales artesanales' },
-  'que-incluye-una-tarta-de-panales-artesanal-guia-2026': { src: '/blog-incluye-tarta-panales.png', alt: 'Accesorios que puede incluir una tarta de pañales artesanal' },
-  'que-es-un-pastel-de-panales-y-por-que-es-el-regalo-perfecto': { src: '/blog-personalizar-tarta-panales.png', alt: 'Pastel de pañales personalizado con accesorios para bebé' }
+  'tarta-de-panales-a-domicilio-badalona': { src: '/blog-tarta-panales-pedido-badalona.webp', alt: 'Tarta de pañales artesanal preparada para recoger en Badalona' },
+  'cestas-canastillas-bebes-diferencias': { src: '/blog-cestas-canastillas-bebe.webp', alt: 'Canastilla de bebé con accesorios artesanales' },
+  'panales-dodot-recien-nacidos-tarta': { src: '/blog-panales-recien-nacido.webp', alt: 'Pañales para recién nacido junto a una tarta artesanal' },
+  'regalos-originales-recien-nacidos': { src: '/blog-regalos-originales-bebe.webp', alt: 'Ideas de regalos originales para un recién nacido' },
+  'como-elegir-tarta-de-panales': { src: '/blog-tamanos-tarta-panales.webp', alt: 'Tres tamaños de tartas de pañales artesanales' },
+  'que-incluye-una-tarta-de-panales-artesanal-guia-2026': { src: '/blog-incluye-tarta-panales.webp', alt: 'Accesorios que puede incluir una tarta de pañales artesanal' },
+  'que-es-un-pastel-de-panales-y-por-que-es-el-regalo-perfecto': { src: '/blog-personalizar-tarta-panales.webp', alt: 'Pastel de pañales personalizado con accesorios para bebé' }
 };
 
 const imageRefs = articulos.map((articulo: any) => articulo.imagenDestacada?.asset?._ref).filter(Boolean);
@@ -154,6 +154,7 @@ function formatDate(dateString: string) {
                     <img
                       src={cardImage.src}
                       alt={cardImage.alt}
+                      width="1200" height="800"
                       class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                     />

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { formatPrice } from '../../utils/price';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { sanityClient } from 'sanity:client';
 import { urlFor } from '../../lib/urlFor';
@@ -37,18 +38,18 @@ if (!articulo) {
 
 const siteUrl = "https://www.xn--manolipastelesdepaales-1ec.com";
 const fallbackImages: Record<string, { src: string; alt: string }> = {
-  'tarta-de-panales-a-domicilio-badalona': { src: '/blog-tarta-panales-pedido-badalona.png', alt: 'Tarta de pañales artesanal preparada para recoger en Badalona' },
-  'cestas-canastillas-bebes-diferencias': { src: '/blog-cestas-canastillas-bebe.png', alt: 'Canastilla de bebé con accesorios artesanales' },
-  'panales-dodot-recien-nacidos-tarta': { src: '/blog-panales-recien-nacido.png', alt: 'Pañales para recién nacido junto a una tarta artesanal' },
-  'regalos-originales-recien-nacidos': { src: '/blog-regalos-originales-bebe.png', alt: 'Ideas de regalos originales para un recién nacido' },
-  'como-elegir-tarta-de-panales': { src: '/blog-tamanos-tarta-panales.png', alt: 'Tres tamaños de tartas de pañales artesanales' },
-  'que-incluye-una-tarta-de-panales-artesanal-guia-2026': { src: '/blog-incluye-tarta-panales.png', alt: 'Accesorios que puede incluir una tarta de pañales artesanal' },
-  'que-es-un-pastel-de-panales-y-por-que-es-el-regalo-perfecto': { src: '/blog-personalizar-tarta-panales.png', alt: 'Pastel de pañales personalizado con accesorios para bebé' }
+  'tarta-de-panales-a-domicilio-badalona': { src: '/blog-tarta-panales-pedido-badalona.webp', alt: 'Tarta de pañales artesanal preparada para recoger en Badalona' },
+  'cestas-canastillas-bebes-diferencias': { src: '/blog-cestas-canastillas-bebe.webp', alt: 'Canastilla de bebé con accesorios artesanales' },
+  'panales-dodot-recien-nacidos-tarta': { src: '/blog-panales-recien-nacido.webp', alt: 'Pañales para recién nacido junto a una tarta artesanal' },
+  'regalos-originales-recien-nacidos': { src: '/blog-regalos-originales-bebe.webp', alt: 'Ideas de regalos originales para un recién nacido' },
+  'como-elegir-tarta-de-panales': { src: '/blog-tamanos-tarta-panales.webp', alt: 'Tres tamaños de tartas de pañales artesanales' },
+  'que-incluye-una-tarta-de-panales-artesanal-guia-2026': { src: '/blog-incluye-tarta-panales.webp', alt: 'Accesorios que puede incluir una tarta de pañales artesanal' },
+  'que-es-un-pastel-de-panales-y-por-que-es-el-regalo-perfecto': { src: '/blog-personalizar-tarta-panales.webp', alt: 'Pastel de pañales personalizado con accesorios para bebé' }
 };
 const fallbackImage = fallbackImages[slug];
 const imagenUrl = articulo.imagenDestacada
   ? urlFor(articulo.imagenDestacada).width(1200).format('webp').url()
-  : `${siteUrl}${fallbackImage?.src || '/imagen-thumbnail2.png'}`;
+  : `${siteUrl}${fallbackImage?.src || '/imagen-thumbnail2.webp'}`;
 const imagenAlt = articulo.imagenDestacada?.alt || fallbackImage?.alt || articulo.title;
 const variants: Record<string, number> = {
   'tarta-de-panales-a-domicilio-badalona': 0,
@@ -365,7 +366,7 @@ const breadcrumbSchema = {
               <h4 class="text-lg font-bold text-gray-800 group-hover:text-pink-600 transition-colors">
                 {articulo.productoRelacionado.title}
               </h4>
-              <p class="text-pink-600 font-bold mt-2">{articulo.productoRelacionado.price}</p>
+              <p class="text-pink-600 font-bold mt-2">{formatPrice(articulo.productoRelacionado.price)}</p>
               <span class="inline-block mt-4 text-pink-600 font-medium">Ver producto →</span>
             </div>
           </a>
