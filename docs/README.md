@@ -4,13 +4,12 @@ Web: https://www.manolipastelesdepañales.com (Punycode: `www.xn--manolipasteles
 Repo: github.com/mrsteppenwolf627/pasteles-web · Rama `main` · Hosting Vercel (proyecto `pasteles-web`)
 
 ## Índice
-- [estado-inicial-2026-12-03.md](estado-inicial-2026-12-03.md) — auditoría inicial (técnica, GSC, GA4, problemas y plan propuesto).
-
-## Previstos (se crean al aprobar el plan)
-- `registro-de-cambios.md`, `plan.md`, `backlog.md`, `inventario-urls.md`, `seo/`, `analytics/`.
+- [estado-inicial-2026-12-03.md](estado-inicial-2026-12-03.md) — auditoría inicial.
+- [plan.md](plan.md) · [backlog.md](backlog.md) · [registro-de-cambios.md](registro-de-cambios.md)
+- [seo/inventario-urls.md](seo/inventario-urls.md) · [seo/menciones-externas.md](seo/menciones-externas.md) (NAP oficial)
+- `analytics/` — notas de GA4 (por crear)
+- `archivo/` — documentos heredados (CONTEXT, auditoría de marzo, prompts multiagente, README antiguo)
 
 ## Método de trabajo (como Kakebo)
 Cambios solo constructivos · una publicación por bloque con pruebas (build + revisión) · verificación en producción y vuelta atrás si falla · GSC (cuenta `/u/2/`) y GA4 consultados con Claude in Chrome.
 
-## Documentos heredados en el repo (anteriores a esta documentación)
-`CONTEXT.md`, `MENCIONES_EXTERNAS.md`, `01_audit/AUDITORIA_SEO.md`, `02_tasks/`, `README new.md`. A consolidar en `docs/` en una fase posterior.

@@ -1,43 +1,17 @@
-# Astro Starter Kit: Minimal
+# Manoli Pasteles de Pañales
 
+Web de un negocio local de Badalona (tartas de pañales y regalos de nacimiento artesanales). Objetivo: **encargos por WhatsApp o llamada**. Recogida en Badalona (entrega solo dentro de Badalona); se posiciona también para Barcelona.
+
+- Producción: https://www.manolipastelesdepañales.com (Punycode `www.xn--manolipastelesdepaales-1ec.com`)
+- Stack: Astro 5 (SSG) · Tailwind 3 · React · Sanity (`y7m52g15`/`global`) · Vercel (despliegue por push a `main`)
+- Documentación viva: [docs/README.md](docs/README.md)
+
+## Comandos
 ```sh
-npm create astro@latest -- --template minimal
+npm ci          # instalar dependencias
+npm run dev     # desarrollo local
+npm run build   # compilar a dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Variables de entorno
+Ver `.env.example`. `PUBLIC_GA_MEASUREMENT_ID` (GA4) debe existir también en Vercel (entorno Production).
