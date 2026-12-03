@@ -28,6 +28,7 @@
     "tailwindcss": "^3.4.1"
   },
   "devDependencies": {
+    "google-auth-library": "^11.3.4",
     "schema-dts": "^2.1.0",
     "zod": "^3.25.76"
   }

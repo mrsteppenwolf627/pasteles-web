@@ -1,0 +1,22 @@
+name: informe-mensual
+on:
+  schedule: [{ cron: '0 7 2 * *' }]   # día 2 de cada mes
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  informe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: node scripts/monthly-report.mjs
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+      - run: |
+          git config user.name "informe-bot"; git config user.email "bot@users.noreply.github.com"
+          git add docs/informes && git commit -m "docs: informe mensual" && git push || echo "sin cambios"

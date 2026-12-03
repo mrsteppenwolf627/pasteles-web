@@ -49,3 +49,7 @@ Formato: fecha · bloque · qué · verificación.
 ## 2026-12-03 (Bloque 5: IndexNow y Pinterest)
 - IndexNow: clave en `public/<clave>.txt` y `scripts/indexnow.mjs` (solo URLs nuevas/cambiadas). Pinterest preparado en `docs/pinterest/README.md`; pendiente la cuenta del usuario.
 - Auditoría GEO: `docs/seo/auditoria-geo-2026-12-03.md` (Perplexity: Manoli nº 1 para Badalona, ausente para Barcelona; ChatGPT/Gemini pendientes a mano). IndexNow enviado (202, 10 URLs).
+
+## 2026-12-03 (Bloque 6: conversión y medición)
+- Barra fija móvil (WhatsApp + Llamar) y mensaje prellenado por página; revisión en `docs/recorrido-conversion.md`.
+- Informe mensual GSC+GA4: script y workflow listos; requiere cuenta de servicio (`docs/informe-mensual-configuracion.md`).

@@ -66,10 +66,25 @@ const hasValidAnalyticsId = typeof GA_MEASUREMENT_ID === 'string' && /^G-[A-Z0-9
     <meta name="google-site-verification" content="acky7Mc_SQ-I_no5U-D4CUCTC3kKwHwe5KOX9vjrDTE" />
     <title>{title}</title>
   </head>
-  <body class="flex flex-col min-h-screen">
+  <body class="flex flex-col min-h-screen pb-16 md:pb-0">
     <Header />
     <slot />
     <Footer />
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-2 gap-2 bg-white/95 p-2 shadow-[0_-2px_10px_rgba(0,0,0,0.1)] border-t border-gray-200" data-sticky-contact>
+      <a href="https://wa.me/34678846424" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center rounded-full bg-[#25D366] py-3 text-sm font-bold text-white">WhatsApp</a>
+      <a href="tel:+34678846424" class="flex items-center justify-center rounded-full bg-pink-600 py-3 text-sm font-bold text-white">Llamar</a>
+    </div>
+    <script is:inline>
+      // Mensaje de WhatsApp prellenado según la página (solo en enlaces que no traen ya su texto).
+      (function () {
+        var nombre = document.title.split('|')[0].trim();
+        var texto = 'Hola Manoli, estoy viendo «' + nombre + '» y quiero información.';
+        document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) {
+          var h = a.getAttribute('href') || '';
+          if (h.indexOf('text=') === -1) a.setAttribute('href', h + (h.indexOf('?') === -1 ? '?' : '&') + 'text=' + encodeURIComponent(texto));
+        });
+      })();
+    </script>
     {hasValidAnalyticsId && <script is:inline>
       const pagePath = window.location.pathname;
       const pageType = pagePath.startsWith('/productos/') && pagePath !== '/productos/' ? 'product' : pagePath.startsWith('/productos') ? 'catalog' : 'content';
