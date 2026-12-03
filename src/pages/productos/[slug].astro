@@ -22,6 +22,10 @@ const product = await sanityClient.fetch(`*[_type in ["producto", "product"] && 
 
 if (!product) { return Astro.redirect('/404'); }
 
+const otrosModelos = await sanityClient.fetch(`*[_type in ["producto", "product"] && defined(slug.current) && slug.current != $slug] | order(_createdAt desc)[0..2] {
+  title, nombre, "slug": slug.current, "img": images[0].asset
+}`, { slug });
+
 const nombre = product.nombre || product.title;
 let rawPrice = product.precio || product.price || "Consultar";
 if (typeof rawPrice === 'string') rawPrice = rawPrice.replace('€', '').replace('EUR', '').trim();
@@ -154,6 +158,31 @@ const productSchema = JSON.stringify({
           </div>
         </div>
       </div>
+
+      <section class="max-w-5xl mx-auto mt-10 bg-white rounded-3xl shadow p-8 md:p-10">
+        <h2 class="text-2xl font-serif font-bold text-gray-900 mb-4">Cómo pedir tu {nombreCorto.toLowerCase()}</h2>
+        <ul class="space-y-3 text-gray-700">
+          <li><strong>Pedido por WhatsApp o llamada:</strong> nos cuentas la ocasión, el nombre del bebé y los colores que te gustan, y te confirmamos el diseño y el precio final.</li>
+          <li><strong>Pañales de primeras marcas:</strong> elegimos la talla según la edad del bebé para que el regalo sea útil desde el primer día.</li>
+          <li><strong>Plazo:</strong> lo habitual es una semana de antelación; si lo necesitas en 3–4 días, consúltanos disponibilidad.</li>
+          <li><strong>Recogida en Badalona:</strong> quedamos contigo en una cita previa. La entrega a domicilio solo se hace dentro de Badalona. Si vives en Barcelona, Sant Adrià o Santa Coloma, te lo dejamos listo para recoger.</li>
+        </ul>
+        <p class="mt-4 text-sm text-gray-500">¿Dudas? Mira las <a href="/preguntas-frecuentes/" class="text-pink-600 hover:underline">preguntas frecuentes</a> o escríbenos por WhatsApp.</p>
+      </section>
+
+      {otrosModelos && otrosModelos.length > 0 && (
+        <section class="max-w-5xl mx-auto mt-10">
+          <h2 class="text-2xl font-serif font-bold text-gray-900 mb-4">Otros modelos</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {otrosModelos.map((m: any) => (
+              <a href={`/productos/${m.slug}/`} class="bg-white rounded-xl shadow-sm hover:shadow-md transition overflow-hidden">
+                {m.img && <img src={urlFor(m.img).width(400).format('webp').url()} alt={String(m.nombre || m.title).split('|')[0].trim()} class="w-full aspect-square object-cover" loading="lazy" />}
+                <p class="p-4 font-semibold text-gray-800">{String(m.nombre || m.title).split('|')[0].trim()}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <nav aria-label="Más información" class="max-w-5xl mx-auto mt-8 flex flex-wrap gap-x-6 gap-y-2 justify-center text-sm text-pink-700">
         <a href="/productos/" class="hover:underline">Ver todo el catálogo</a>
