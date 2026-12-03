@@ -85,7 +85,7 @@ export const ARTICULOS: Record<string, Entrada> = {
     description: 'Cómo preparar un regalo de pañales para gemelos o mellizos: una tarta doble, dos diseños o una pieza grande, y qué tener en cuenta.',
     kicker: 'Regalo para dos bebés',
     intro: 'Regalar a una familia con dos bebés es un acierto con pañales: se gastan el doble. Estas son las opciones más habituales.',
-    image: '/tarta-panales-artesanal-badalona-guia.webp', imageAlt: 'Tarta de pañales artesanal preparada para regalar',
+    image: '/ilustracion-tartas-panales-gemelos.webp', imageAlt: 'Ilustración de dos tartas de pañales idénticas, en amarillo y verde menta, para gemelos o mellizos',
     published: '2026-12-03', minutes: 3,
     secciones: [
       { h2: 'Tres formas de resolverlo', p: ['Hemos preparado pedidos para mellizos y suelen resolverse de una de estas formas:'], ul: ['**Dos tartas pequeñas**, una para cada bebé, con su nombre y su color.', '**Una tarta grande o un castillo** con los dos nombres, si prefieres una sola pieza con más presencia.', '**Dos diseños distintos** (por ejemplo, una tarta y una moto) cuando los bebés tienen sexos diferentes o quieres dar un toque original.'] },
@@ -157,7 +157,7 @@ export const ARTICULOS: Record<string, Entrada> = {
     description: 'Diferencias entre una tarta de pañales, una moto, un castillo y un carrito de pañales: tamaño, presencia, precio de partida y cuándo elegir cada uno.',
     kicker: 'Comparativa de formatos',
     intro: 'Los cuatro formatos que hacemos son pañales Dodot y mucho cariño, pero cada uno encaja con una ocasión distinta.',
-    image: '/blog-regalos-originales-bebe.webp', imageAlt: 'Ideas de regalos originales con pañales para un recién nacido',
+    image: '/ilustracion-moto-de-panales.webp', imageAlt: 'Ilustración de una moto hecha con pañales enrollados y un osito de peluche como piloto',
     published: '2026-12-03', minutes: 4,
     secciones: [
       { h2: 'Tarta clásica de 3 pisos (desde 30 €)', p: ['El formato más reconocible y el que mejor equilibra precio y presencia. Tres alturas con pañales Dodot enrollados, cintas, productos de higiene, peluche y el nombre del bebé. Ideal si no sabes qué elegir.'] },
@@ -183,7 +183,7 @@ export const ARTICULOS: Record<string, Entrada> = {
     description: 'Ideas de regalo para visitar a un recién nacido en el hospital: qué llevar, qué dejar para después y cómo acertar con la familia.',
     kicker: 'Visita al recién nacido',
     intro: 'Entre las prisas, los horarios de visita y las habitaciones pequeñas, conviene elegir bien qué llevar. Estas son nuestras recomendaciones.',
-    image: '/blog-panales-recien-nacido.webp', imageAlt: 'Pañales para recién nacido, un regalo útil en la primera semana',
+    image: '/ilustracion-tarta-panales-regalo-hospital.webp', imageAlt: 'Ilustración de una pequeña tarta de pañales con flores sobre una mesita junto a una ventana luminosa',
     published: '2026-12-03', minutes: 4,
     secciones: [
       { h2: 'Antes de nada, comprueba las normas', p: ['Cada hospital tiene sus horarios y límites de visitas y de objetos. Pregunta a la familia o al centro si hay restricciones (flores, globos, regalos voluminosos).'] },
@@ -207,7 +207,7 @@ export const ARTICULOS: Record<string, Entrada> = {
     description: 'Ideas para regalar a un bebé que ya lo tiene todo: consumibles útiles, regalos personalizados y detalles que los papás agradecen de verdad.',
     kicker: 'Ideas de regalo',
     intro: 'Cuando la cuna está llena y la ropa sobra, hay regalos que siempre se agradecen: los que se gastan y se usan.',
-    image: '/blog-regalos-originales-bebe.webp', imageAlt: 'Ideas de regalos originales para un recién nacido',
+    image: '/ilustracion-regalo-bebe-lo-tiene-todo.webp', imageAlt: 'Ilustración de una caja de regalo con lazo de lino y un conejo de peluche sobre una mesa clara',
     published: '2026-12-03', minutes: 4,
     secciones: [
       { h2: 'Piensa en lo que se acaba', p: ['Un bebé que lo tiene todo suele necesitar lo que se consume: pañales, toallitas, cremas y productos de higiene. Es un regalo menos «especial» a primera vista, pero muy práctico, sobre todo si se presenta bien.'] },
@@ -231,7 +231,7 @@ export const ARTICULOS: Record<string, Entrada> = {
     description: 'Ideas para regalar una tarta de pañales en una fiesta de revelación de sexo: colores, momento de entregarla y cómo encargarla en Badalona.',
     kicker: 'Ocasiones',
     intro: 'En una revelación de sexo el color lo es todo. Una tarta de pañales permite jugar con él sin desvelar el secreto antes de tiempo y, además, se aprovecha después.',
-    image: '/blog-personalizar-tarta-panales.webp', imageAlt: 'Tarta de pañales personalizada con colores a elegir',
+    image: '/ilustracion-tarta-panales-revelacion-sexo.webp', imageAlt: 'Ilustración de una tarta de pañales de dos pisos, rosa y azul, con confeti para una revelación de sexo',
     published: '2026-12-03', minutes: 4,
     secciones: [
       { h2: 'Cómo jugar con el color', p: ['Si el sexo ya se conoce y eres tú quien organiza la sorpresa, puedes pedir la tarta en rosa o en azul para el momento de la revelación. Si quieres mantener el suspense hasta el último minuto, una combinación de ambos o colores neutros funciona hasta que se abra el secreto.', 'Los colores y la temática se eligen al hacer el pedido por WhatsApp.'] },
@@ -255,7 +255,7 @@ export const ARTICULOS: Record<string, Entrada> = {
     description: 'Cuándo tiene sentido regalar una tarta de pañales en un bautizo, qué talla elegir y cómo personalizarla. Pedido por WhatsApp y recogida en Badalona.',
     kicker: 'Ocasiones',
     intro: 'En un bautizo el bebé ya tiene unas semanas o meses. La tarta de pañales sigue siendo un buen regalo si eliges bien la talla y la presentación.',
-    image: '/blog-regalos-originales-bebe.webp', imageAlt: 'Regalo original para un bebé en una celebración',
+    image: '/ilustracion-tarta-panales-bautizo.webp', imageAlt: 'Ilustración de una tarta de pañales azul pastel con un osito de peluche, ambientada para un bautizo',
     published: '2026-12-03', minutes: 4,
     secciones: [
       { h2: 'Cuándo encaja y cuándo no', p: ['Encaja si quieres un regalo útil y vistoso que no se sume a los típicos recuerdos del bautizo. Si el bebé ya ha crecido bastante, piensa en una talla mayor para que los pañales se usen enseguida.'] },
@@ -302,7 +302,7 @@ export const ARTICULOS: Record<string, Entrada> = {
     description: 'Ideas de regalo de Navidad para un recién nacido que se aprovechen de verdad, cuándo encargar con tiempo y cómo pedirlo en Badalona.',
     kicker: 'Navidad',
     intro: 'Las primeras Navidades de un bebé piden un regalo que no se quede pequeño en una semana. Estas ideas se usan desde el primer día.',
-    image: '/blog-regalos-originales-bebe.webp', imageAlt: 'Ideas de regalos para un recién nacido en Navidad',
+    image: '/ilustracion-tarta-panales-navidad.webp', imageAlt: 'Ilustración de una tarta de pañales con cintas rojas y verdes en un ambiente navideño',
     published: '2026-12-03', minutes: 4,
     secciones: [
       { h2: 'Qué se aprovecha de verdad', p: ['Pañales, productos de higiene, muselinas y un detalle con el nombre del bebé. Evita la ropa de talla recién nacido, que se queda corta enseguida.'] },

@@ -28,13 +28,13 @@ const crumbs = e.kind === 'articulo'
 const graph: any[] = [
   e.kind === 'articulo' ? {
     '@type': 'Article', '@id': `${url}#article`, headline: e.h1, description: e.description,
-    image: `${siteUrl}${e.image}`, datePublished: e.published, dateModified: e.published, inLanguage: 'es-ES',
+    image: { '@type': 'ImageObject', url: `${siteUrl}${e.image}`, width: 1200, height: 800 }, datePublished: e.published, dateModified: e.published, inLanguage: 'es-ES',
     author: { '@type': 'Person', name: 'Manoli', url: `${siteUrl}/sobre-nosotros/` },
     publisher: { '@id': `${siteUrl}/#business` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   } : {
     '@type': 'WebPage', '@id': `${url}#webpage`, url, name: e.title, description: e.description, inLanguage: 'es-ES',
-    about: { '@id': `${siteUrl}/#business` }, primaryImageOfPage: { '@type': 'ImageObject', url: `${siteUrl}${e.image}` },
+    about: { '@id': `${siteUrl}/#business` }, primaryImageOfPage: { '@type': 'ImageObject', url: `${siteUrl}${e.image}`, width: 1200, height: 800, caption: e.imageAlt },
   },
   {
     '@type': 'BreadcrumbList', '@id': `${url}#breadcrumbs`,
@@ -64,7 +64,8 @@ const wa = WA(ctaTexto ?? `Hola Manoli, he leído "${e.h1}" y quiero informació
           <p class="text-sm text-gray-500">Actualizado el {new Date(e.published).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })} · Lectura: {e.minutes} min</p>
         </div>
         <figure class="rounded-3xl overflow-hidden shadow-xl bg-pink-50">
-          <img src={e.image} alt={e.imageAlt} width="1200" height="800" loading="eager" fetchpriority="high" decoding="async" class="w-full h-auto" />
+          <img src={e.image} srcset={e.image.startsWith('/ilustracion-') ? `${e.image.replace('.webp', '-640.webp')} 640w, ${e.image} 1200w` : undefined} sizes="(min-width: 768px) 768px, 100vw" alt={e.imageAlt} width="1200" height="800" loading="eager" fetchpriority="high" decoding="async" class="w-full h-auto" />
+          {e.image.startsWith('/ilustracion-') && <p class="mt-2 text-xs text-gray-500">Imagen ilustrativa: no es una foto de un producto real.</p>}
         </figure>
       </header>
 

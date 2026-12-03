@@ -36,7 +36,7 @@ export const PILARES: Record<string, Entrada> = {
     description: 'Ideas de regalos de nacimiento originales y útiles: tartas de pañales, canastillas y detalles personalizados hechos a mano en Badalona.',
     kicker: 'Regalos de nacimiento',
     intro: 'Acertar con el regalo de un recién nacido es más fácil si piensas en lo que realmente se usa. Aquí tienes ideas y guías para elegir.',
-    image: '/blog-regalos-originales-bebe.webp', imageAlt: 'Ideas de regalos originales para un recién nacido',
+    image: '/ilustracion-regalos-recien-nacido.webp', imageAlt: 'Ilustración de regalos para un recién nacido: muselinas, peluche, sonajero y body sobre una manta de punto',
     published: '2026-12-03', minutes: 5,
     secciones: [
       { h2: 'Qué hace bueno un regalo de nacimiento', p: ['Los regalos que más se agradecen son útiles, personales y fáciles de usar en las primeras semanas: pañales, productos de higiene, una muselina o un detalle con el nombre del bebé. Evita la ropa de talla muy pequeña, que se queda corta enseguida.'] },
