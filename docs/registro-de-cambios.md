@@ -57,4 +57,4 @@ Formato: fecha · bloque · qué · verificación.
 ## 2026-12-03 (Imágenes ilustrativas de artículos y pilares)
 - Auditoría: los 13 artículos nuevos y los 3 pilares ya tenían imagen destacada, pero 5 compartían la misma. Se generaron 8 imágenes únicas con Gemini (sesión del usuario), sin texto, logotipos ni personas, y se asignaron a: bautizo, revelación de sexo, gemelos, regalo para hospital, moto/castillo/carrito, Navidad, pilar regalos-nacimiento y «bebé que lo tiene todo».
 - Optimización: WebP 1200×800 y 640×400 (`srcset`), width/height, carga prioritaria en cabecera; alt en español («Ilustración de…»); nota visible «Imagen ilustrativa: no es una foto de un producto real»; og:image y ImageObject (Article y WebPage) con dimensiones.
-- Pendiente: 2 imágenes (baby shower y niño o niña) no se descargaron; siguen con la imagen compartida «personalizar». Regenerar si el usuario lo quiere.
+- Completado: baby shower y niño o niña regeneradas y publicadas (10 imágenes únicas en total).

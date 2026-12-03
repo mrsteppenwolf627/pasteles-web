@@ -61,7 +61,7 @@ export const ARTICULOS: Record<string, Entrada> = {
     description: 'Ideas de colores, temáticas y detalles para una tarta de pañales de niño, de niña o neutra, con el nombre del bebé y pañales Dodot.',
     kicker: 'Ideas y personalización',
     intro: 'Rosa o azul son clásicos, pero hay más opciones. Te contamos cómo elegir colores y detalles según el bebé y la familia.',
-    image: '/blog-personalizar-tarta-panales.webp', imageAlt: 'Pastel de pañales personalizado con accesorios para bebé',
+    image: '/ilustracion-tartas-panales-nino-o-nina.webp', imageAlt: 'Ilustración de dos tartas de pañales, una rosa y otra azul, para niña o niño',
     published: '2026-12-03', minutes: 4,
     secciones: [
       { h2: 'Los clásicos: rosa y azul', p: ['Los tonos rosas para niña y azules para niño siguen siendo la elección más habitual, con cintas de raso, flores y un peluche suave. Son una apuesta segura si no conoces el gusto de la familia.'] },
@@ -109,7 +109,7 @@ export const ARTICULOS: Record<string, Entrada> = {
     description: 'Cómo elegir y encargar una tarta de pañales para un baby shower: colores, tamaño, plazo de entrega y recogida en Badalona.',
     kicker: 'Baby shower',
     intro: 'Una tarta de pañales es el regalo estrella de un baby shower: decora la mesa y los papás la aprovechan después.',
-    image: '/blog-personalizar-tarta-panales.webp', imageAlt: 'Pastel de pañales personalizado para un baby shower',
+    image: '/ilustracion-tarta-panales-baby-shower.webp', imageAlt: 'Ilustración de una mesa de baby shower con una tarta de pañales rosa y blanca, globos y flores',
     published: '2026-12-03', minutes: 4,
     secciones: [
       { h2: 'Por qué funciona en un baby shower', p: ['Es un regalo vistoso, útil y que se puede colocar como centro de mesa. Además, se puede personalizar con los colores de la fiesta y con el nombre del bebé si ya está decidido.'] },
