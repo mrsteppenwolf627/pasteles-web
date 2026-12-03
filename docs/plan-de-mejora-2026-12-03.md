@@ -103,6 +103,8 @@ Notas: las cifras son **estimaciones prudentes** con volumen pequeño; la variac
 3. ¿Quién gestiona GBP (acceso para revisar categorías/productos) y se compromete a pedir reseñas?
 4. ¿Apruebas crear pilares nuevos (tartas, regalos), la página Barcelona y el alta en Merchant Center?
 
+> Estado y pendientes actuales: ver `docs/pendiente-final.md`.
+
 ## 8. Ampliación aprobada por el usuario (2026-12-03): 14 acciones, 6 bloques
 Una publicación por bloque; build, verificación en producción y vuelta atrás si falla.
 - **Bloque 1 — protección y velocidad:** (1) pipeline de validación previo al despliegue (`npm run validate`, Zod, schema-dts, grafo de enlaces, canonical, sitemap, noindex, robots, tests negativos, GitHub Actions con `paths-ignore` y mínimo de minutos); (2) auditoría de etiquetas de todas las URL; (3) imágenes y Core Web Vitals medidos antes y después.
