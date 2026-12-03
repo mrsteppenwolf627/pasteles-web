@@ -16,8 +16,8 @@ const products = await sanityClient.fetch(`
 `);
 
 // 2. TEXTOS SEO (Para posicionar la categoría completa)
-const title = "Comprar Tartas de Pañales y Regalos para Bebé en Badalona";
-const description = "Consulta modelos de tartas de pañales, motos, carritos y regalos personalizados para bebé. Encarga por WhatsApp y recoge tu pedido en Badalona.";
+const title = "Tartas de Pañales Personalizadas y Regalos para Bebé | Badalona";
+const description = "Tartas de pañales personalizadas, motos, carritos y regalos para bebé. Elige modelo, pídelo por WhatsApp y recógelo en Badalona (también para Barcelona).";
 const siteUrl = "https://www.xn--manolipastelesdepaales-1ec.com";
 const itemListSchema = { "@context": "https://schema.org", "@type": "ItemList", "@id": `${siteUrl}/productos/#itemlist`, "name": "Tartas de pañales y regalos para bebé en Badalona", "itemListElement": products.map((product: any, index: number) => ({ "@type": "ListItem", "position": index + 1, "name": product.title, "url": `${siteUrl}/productos/${product.slug}/`, ...(product.mainImage ? { "image": urlFor(product.mainImage).width(800).format('webp').url() } : {}) })) };
 const faqItems = [
