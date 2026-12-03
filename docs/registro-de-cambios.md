@@ -8,3 +8,10 @@ Formato: fecha · bloque · qué · verificación.
 - **Bloque 1 — Medición (parte B)** · `src/layouts/Layout.astro`: `window.gtag` quedaba fuera de ámbito por `define:vars`, por lo que los eventos `whatsapp_click`/`phone_click` nunca se enviaban. Corregido (`7f7c461`). Verificado en producción: `typeof gtag === 'function'` y el `dataLayer` recibe `content_view`, `whatsapp_click`, `phone_click`.
   - Limitación: el navegador Brave bloquea `google-analytics.com`, por lo que el tiempo real de GA4 no se pudo ver desde ahí. Pendiente: confirmar con visitas reales (o con Shields desactivado en el sitio) y marcar `whatsapp_click` y `phone_click` como eventos clave en GA4 (solo se puede cuando el evento ya ha llegado una vez).
 - **Fase 2 — Documentación** · README raíz reescrito; documentos heredados movidos a `docs/archivo/`; `MENCIONES_EXTERNAS.md` → `docs/seo/menciones-externas.md`; creados inventario de URL, registro, plan y backlog; eliminadas carpetas vacías `03_backend` y `04_frontend`.
+
+## 2026-12-03 (continuación)
+- **Bloque 3 — Indexación/enlazado** (`85cae21`): títulos cortos y metas de ~155 caracteres en las 4 fichas (antes 70–93); enlaces internos con barra final en cabecera, pie, listados y breadcrumbs; bloque «Cómo encargar» en la home con enlaces a landing, guía y FAQ (recogida en Badalona, entrega solo en Badalona, Barcelona/Sant Adrià/Santa Coloma para recoger). Verificado: 200 en todas las URL y títulos nuevos en producción.
+- **Bloque 4 — CTR** (`8d9d9ad`): títulos/metas de home, `/productos/` y `/pasteles-panales-badalona/` orientados a «pasteles de pañales», «regalo bebé», «personalizadas», Badalona y Barcelona. Verificado en producción.
+- **Bloque 3b — Calidad de fichas** (`dd19f3e`): sección «Cómo pedir» (plazos, recogida) y «Otros modelos» en cada ficha. Motivo: la ficha del carrito está «Rastreada, actualmente sin indexar» (contenido escaso). Verificado en producción.
+- **Vercel** · Dominio sin www: redirección cambiada de 307 a **308 Permanente** (equivalente a 301). Verificado con curl.
+- **GSC**: la solicitud de indexación falló por «Cuota excedida». Pendiente repetir mañana.
