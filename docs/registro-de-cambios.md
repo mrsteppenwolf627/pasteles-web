@@ -45,3 +45,6 @@ Formato: fecha · bloque · qué · verificación.
 
 ## 2026-12-03 (Bloque 4: ocasiones y calendario)
 - 4 artículos nuevos (revelación de sexo, bautizo, compañeros de trabajo, Navidad); baby shower y gemelos ya existían (no se duplican). Calendario en `docs/seo/calendario-contenido-estacional.md`; inventario actualizado.
+
+## 2026-12-03 (Bloque 5: IndexNow y Pinterest)
+- IndexNow: clave en `public/<clave>.txt` y `scripts/indexnow.mjs` (solo URLs nuevas/cambiadas). Pinterest preparado en `docs/pinterest/README.md`; pendiente la cuenta del usuario.
