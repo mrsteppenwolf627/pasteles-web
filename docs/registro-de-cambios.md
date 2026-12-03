@@ -24,3 +24,8 @@ Formato: fecha · bloque · qué · verificación.
 - Enlazado: pilar↔artículos (bidireccional), laterales por cluster, sin cruces entre clusters; pilares en Header, Footer, home y landing; «Sigue leyendo» en artículos de Sanity.
 - docs/local/ (textos GBP, reseñas, directorios) añadidos; política confirmada: sin entrega en hospitales.
 - Pendiente: fichas de producto con FAQ propia (requieren tallas/precios reales del usuario).
+
+## 2026-12-03 (Fase D preparada, GSC, revisión GBP)
+- `scripts/generate-merchant-feed.mjs` + `docs/merchant/{README.md,feed.tsv}`: feed de 4 productos desde Sanity, **sin publicar**. Bloqueo: los precios son «desde»; Merchant exige precio exacto.
+- GSC: cuota de indexación agotada; cola priorizada en `docs/seo/indexacion-pendiente.md`.
+- GBP: sin cambios; la sesión de Brave no tiene acceso al perfil de Manoli (ver `docs/local/revision-perfil-google.md`).
