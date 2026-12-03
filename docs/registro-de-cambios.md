@@ -18,3 +18,9 @@ Formato: fecha · bloque · qué · verificación.
 
 ## 2026-12-03 (investigación, sin cambios en producción)
 - Investigación de keywords, SERP, competencia, GBP, técnica y GEO; plan de mejora a 90 días propuesto (`plan-de-mejora-2026-12-03.md`). Solo documentación.
+
+## 2026-12-03 (Bloque C: contenido y arquitectura de enlaces)
+- 3 páginas pilar: `/tartas-de-panales/`, `/regalos-nacimiento/`, `/tarta-de-panales-barcelona/`; 9 artículos nuevos (cluster tartas y regalos) desde `src/data/` con componente común `Contenido.astro` (FAQ + schema).
+- Enlazado: pilar↔artículos (bidireccional), laterales por cluster, sin cruces entre clusters; pilares en Header, Footer, home y landing; «Sigue leyendo» en artículos de Sanity.
+- docs/local/ (textos GBP, reseñas, directorios) añadidos; política confirmada: sin entrega en hospitales.
+- Pendiente: fichas de producto con FAQ propia (requieren tallas/precios reales del usuario).

@@ -1,0 +1,7 @@
+---
+import Contenido from '../components/Contenido.astro';
+import ProductosGrid from '../components/ProductosGrid.astro';
+import { PILARES } from '../data/pilares';
+const entrada = PILARES['tartas-de-panales'];
+---
+<Contenido entrada={entrada}><ProductosGrid /></Contenido>

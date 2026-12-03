@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { formatPrice } from '../../utils/price';
+import { EXISTENTES, PILAR } from '../../data/contenido';
+import { ARTICULOS } from '../../data/articulos';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { sanityClient } from 'sanity:client';
 import { urlFor } from '../../lib/urlFor';
@@ -155,6 +157,14 @@ const breadcrumbSchema = {
   ]
 };
 
+
+// Enlazado por cluster: pilar (bidireccional) + laterales del mismo cluster
+const infoCluster = EXISTENTES[String(Astro.params.slug)];
+const seguirLeyendo = infoCluster ? [
+  { href: PILAR[infoCluster.cluster].href, title: PILAR[infoCluster.cluster].title + ' (guía principal)' },
+  ...Object.values(ARTICULOS).filter((a) => a.cluster === infoCluster.cluster).slice(0, 3).map((a) => ({ href: `/${a.slug}/`, title: a.h1 })),
+  ...Object.entries(EXISTENTES).filter(([k, v]) => v.cluster === infoCluster.cluster && k !== String(Astro.params.slug)).slice(0, 2).map(([, v]) => ({ href: v.href, title: v.title })),
+] : [];
 ---
 
 <Layout title={`${seo.title} | Manoli Pasteles`} description={seo.description} image={imagenUrl}>
@@ -347,6 +357,15 @@ const breadcrumbSchema = {
           </div>
         </div>
       </div>
+
+      {seguirLeyendo.length > 0 && (
+        <nav aria-label="Sigue leyendo" class="my-10 rounded-3xl bg-pink-50 border border-pink-100 p-7">
+          <h2 class="text-xl font-serif font-bold text-gray-900 mb-3">Sigue leyendo</h2>
+          <ul class="space-y-2 text-pink-700">
+            {seguirLeyendo.map((l) => <li><a href={l.href} class="hover:underline">{l.title}</a></li>)}
+          </ul>
+        </nav>
+      )}
 
       <!-- Producto relacionado -->
       {articulo.productoRelacionado && (

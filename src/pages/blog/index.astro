@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { sanityClient } from 'sanity:client';
 import { urlFor } from '../../lib/urlFor';
+import { ARTICULOS } from '../../data/articulos';
 
 // Traemos todos los artículos publicados
 const articulos = await sanityClient.fetch(`
@@ -28,9 +29,22 @@ const articuloLocal = {
   localImageAlt: 'Tarta de pañales artesanal preparada para regalar en Badalona'
 };
 
+// Artículos nuevos definidos en el repo (src/data/articulos.ts)
+const articulosRepo = Object.values(ARTICULOS).map((a) => ({
+  title: a.h1,
+  slug: a.slug.replace('blog/', ''),
+  metaDescription: a.description,
+  categoria: 'guias-consejos',
+  fechaPublicacion: a.published,
+  localImage: a.image,
+  localImageAlt: a.imageAlt,
+}));
+const slugsRepo = new Set(articulosRepo.map((a) => a.slug));
+
 const todosLosArticulos = [
+  ...articulosRepo,
   articuloLocal,
-  ...articulos.filter((articulo: any) => articulo.slug !== articuloLocal.slug)
+  ...articulos.filter((articulo: any) => articulo.slug !== articuloLocal.slug && !slugsRepo.has(articulo.slug))
 ];
 
 const fallbackImages: Record<string, { src: string; alt: string }> = {

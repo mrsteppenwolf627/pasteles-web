@@ -1,0 +1,23 @@
+---
+import { sanityClient } from 'sanity:client';
+import { urlFor } from '../lib/urlFor';
+import { formatPrice } from '../utils/price';
+const products = await sanityClient.fetch(`*[_type in ["producto", "product"] && defined(slug.current)] | order(_createdAt desc) {
+  title, price, "slug": slug.current, "img": images[0].asset, "alt": images[0].alt
+}`);
+const corto = (t: string) => String(t || '').split('|')[0].trim();
+---
+<section class="not-prose my-10">
+  <h2 class="text-2xl font-serif font-bold text-gray-900 mb-5">Modelos disponibles</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    {products.map((p: any) => (
+      <a href={`/productos/${p.slug}/`} class="group rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition overflow-hidden bg-white">
+        {p.img && <img src={urlFor(p.img).width(600).format('webp').url()} alt={p.alt || corto(p.title)} width="600" height="600" loading="lazy" decoding="async" class="w-full aspect-square object-cover" />}
+        <div class="p-4">
+          <h3 class="font-semibold text-gray-900 group-hover:text-pink-600">{corto(p.title)}</h3>
+          {formatPrice(p.price) && <p class="text-pink-600 font-bold mt-1">{formatPrice(p.price)}</p>}
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
