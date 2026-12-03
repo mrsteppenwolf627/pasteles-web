@@ -34,5 +34,8 @@ Formato: fecha · bloque · qué · verificación.
 - Pipeline `npm run validate` (ver `docs/validacion.md`): 19 tests negativos, validación Zod del contenido, grafo de enlaces, canonical, sitemap, robots, JSON-LD con propiedades obligatorias. Puerta en Vercel (`buildCommand` + `ignoreCommand`) y workflow `validate.yml` con `paths-ignore`.
 - Hallazgo real corregido: enlace roto `/productos/null/` (producto de Sanity sin slug) → consulta filtra `defined(slug.current)`.
 - Auditoría de etiquetas (35 URL): 0 errores; títulos largos recortados desde componentes; width/height en todas las imágenes de Sanity; primeras 2 imágenes del catálogo y la home con carga prioritaria; preconnect a cdn.sanity.io.
-- CWV (móvil): PageSpeed API sin cuota; medición en navegador: `/productos/` LCP 4,8 s antes (imagen perezosa como LCP). Después: pendiente tras desplegar.
+- CWV (móvil): PageSpeed API sin cuota; medición en navegador: `/productos/` LCP 4,8 s antes (imagen perezosa como LCP). Después (producción, desplegado): LCP 0,43 s (H1), CLS 0. Medición de escritorio en navegador; PSI móvil sin cuota (repetir cuando se restablezca).
 - Plan ampliado (14 acciones) en `plan-de-mejora-2026-12-03.md` §8.
+
+## 2026-12-03 (Bloque 2: catalán)
+- Demanda validada con datos: sin demanda medible → no se traduce. Documentado en `docs/seo/catalan-demanda-2026-12-03.md` (revisión a 90 días).
